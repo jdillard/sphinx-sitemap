@@ -21,10 +21,11 @@ from typing import Any, Dict, List, Optional
 from xml.etree import ElementTree
 
 from sphinx.application import Sphinx
+from sphinx.builders.dirhtml import DirectoryHTMLBuilder
 from sphinx.errors import ExtensionError
 from sphinx.util.logging import getLogger
 
-__version__ = "2.9.0"
+__version__ = "2.9.1"
 
 logger = getLogger(__name__)
 
@@ -119,7 +120,7 @@ def record_builder_type(app: Sphinx):
     builder = getattr(app, "builder", None)
     if builder is None:
         return
-    builder.env.is_directory_builder = type(builder).__name__ == "DirectoryHTMLBuilder"
+    builder.env.is_directory_builder = isinstance(builder, DirectoryHTMLBuilder)
     builder.env.app.sitemap_links = Manager().Queue()
 
 
@@ -196,7 +197,7 @@ def create_sitemap(app: Sphinx, exception):
     """
     site_url = app.builder.config.site_url or app.builder.config.html_baseurl
     if site_url:
-        site_url.rstrip("/") + "/"
+        site_url = site_url.rstrip("/") + "/"
     else:
         logger.warning(
             "sphinx-sitemap: html_baseurl is required in conf.py." "Sitemap not built.",

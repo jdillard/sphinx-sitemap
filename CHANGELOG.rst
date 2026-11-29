@@ -6,6 +6,10 @@ Changelog
 2.9.1
 -----
 
+- |:bug:| FIX: Ensure :confval:`site_url` ends with a trailing slash
+  `#128 <https://github.com/jdillard/sphinx-sitemap/pull/128>`_
+- |:bug:| FIX: Detect subclasses of ``DirectoryHTMLBuilder`` as directory builders
+  `#128 <https://github.com/jdillard/sphinx-sitemap/pull/128>`_
 - Stop testing on Python 3.9 and 3.10, and start testing on Python 3.12 and 3.13
   `#129 <https://github.com/jdillard/sphinx-sitemap/pull/129>`_
 

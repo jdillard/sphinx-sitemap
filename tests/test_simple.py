@@ -237,3 +237,20 @@ def test_indent(app, status, warning):
     assert lines[0][0] == "<"
     assert lines[1][0] == "<"
     assert lines[2][0:3] == "  <"
+
+
+@pytest.mark.sphinx(
+    "html",
+    freshenv=True,
+    confoverrides={"html_baseurl": "https://example.org/docs", "language": "en"},
+)
+def test_site_url_without_trailing_slash(app, status, warning):
+    """Tests that a base URL without a trailing slash is normalized."""
+    app.warningiserror = True
+    app.build()
+    doc = etree.parse(app.outdir / "sitemap.xml")
+    urls = {
+        e.text
+        for e in doc.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+    }
+    assert "https://example.org/docs/en/index.html" in urls
