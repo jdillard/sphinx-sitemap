@@ -11,25 +11,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python 3.10
+    - name: Set up Python 3.12
       uses: actions/setup-python@v7
       with:
-        python-version: "3.10"
+        python-version: "3.12"
     - uses: pre-commit/action@v3.0.1
   tests:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.11', '3.12', '3.13']
         sphinx-version: ['']
         include:
-          - python-version: '3.12'
+          - python-version: '3.13'
             sphinx-version: 'dev'
           - python-version: '3.11'
+            sphinx-version: '8'
+          - python-version: '3.11'
             sphinx-version: '7'
-          - python-version: '3.10'
+          - python-version: '3.11'
             sphinx-version: '6'
-          - python-version: '3.9'
+          - python-version: '3.11'
             sphinx-version: '5'
     steps:
       - uses: actions/checkout@v7
@@ -57,7 +59,14 @@ jobs:
           python -m pip install .
       - name: Run Tests for ${{ matrix.python-version }}
         run: |
-          python -m tox
+          PY="py$(echo '${{ matrix.python-version }}' | tr -d .)"
+          SPHINX="${{ matrix.sphinx-version }}"
+          if [[ "$SPHINX" == "dev" ]]; then
+            pip install gitpython
+            python -m pytest -W ignore::DeprecationWarning
+          else
+            python -m tox -e "$PY-sphinx${SPHINX:-last}"
+          fi
   vale:
     runs-on: ubuntu-latest
     steps:

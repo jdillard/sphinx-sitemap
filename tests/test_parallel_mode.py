@@ -8,7 +8,7 @@ from git import Repo
 @pytest.fixture(autouse=True, scope="function")
 def git_setup(app):
     repo = Repo.init(app.srcdir)
-    repo.index.add(os.listdir(app.srcdir))
+    repo.index.add([f for f in os.listdir(app.srcdir) if f != ".git"])
     repo.index.commit("test: creating git record for files")
     yield
 
