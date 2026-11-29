@@ -7,7 +7,7 @@ Changelog
 -----
 
 - Stop testing on Python 3.9 and 3.10, and start testing on Python 3.12 and 3.13
-  `#PR <https://github.com/jdillard/sphinx-sitemap/pull/PR>`_
+  `#129 <https://github.com/jdillard/sphinx-sitemap/pull/129>`_
 
 2.9.0
 -----
