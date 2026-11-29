@@ -26,6 +26,8 @@ jobs:
           - python-version: '3.13'
             sphinx-version: 'dev'
           - python-version: '3.11'
+            sphinx-version: '8'
+          - python-version: '3.11'
             sphinx-version: '7'
           - python-version: '3.11'
             sphinx-version: '6'
