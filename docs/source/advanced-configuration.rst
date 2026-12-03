@@ -159,6 +159,14 @@ To enable last modified timestamps in your sitemap, set :confval:`sitemap_show_l
 
    sitemap_show_lastmod = True
 
+.. note::
+
+   On Sphinx versions older than 7.3, you must also add ``sphinx_last_updated_by_git`` to ``extensions`` in **conf.py**:
+
+   .. code-block:: python
+
+      extensions = ["sphinx_sitemap", "sphinx_last_updated_by_git"]
+
 When enabled, the extension uses Git to determine the last modified date for each page based on the most recent commit that modified the source file.
 This produces sitemap entries like:
 
