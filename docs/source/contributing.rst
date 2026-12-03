@@ -1,6 +1,8 @@
 Contributing
 ============
 
+Report bugs and request features via `GitHub Issues`_.
+
 You will need to set up a development environment to make and test your changes
 before submitting them.
 
@@ -83,5 +85,6 @@ The people that have improved the code:
    :order: ASC
 
 
+.. _GitHub Issues: https://github.com/jdillard/sphinx-sitemap/issues
 .. _sphinx-sitemap repository: https://github.com/jdillard/sphinx-sitemap
 .. _third party extension: http://www.sphinx-doc.org/en/master/ext/thirdparty.html

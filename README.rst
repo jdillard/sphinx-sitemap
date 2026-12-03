@@ -6,7 +6,7 @@ A `Sphinx`_ extension to generate multiversion and multilanguage
 documentation.
 
 | |PyPI version| |Conda Forge| |Downloads| |Parallel Safe|
-| |Code style: Black| |Docs Build| |CI Workflow|
+| |Docs Build| |CI Workflow| |OpenSSF Best Practices|
 
 Documentation
 -------------
@@ -40,8 +40,6 @@ also licensed under the MIT license.
    :target: https://anaconda.org/conda-forge/sphinx-sitemap
 .. |Downloads| image:: https://static.pepy.tech/badge/sphinx-sitemap/month
     :target: https://pepy.tech/project/sphinx-sitemap
-.. |Code style: Black| image:: https://img.shields.io/badge/code%20style-black-000000.svg
-   :target: https://github.com/psf/black
 .. |Parallel Safe| image:: https://img.shields.io/badge/parallel%20safe-true-brightgreen
    :target: #
 .. |Docs Build| image:: https://readthedocs.org/projects/sphinx-sitemap/badge/?version=latest
@@ -49,3 +47,5 @@ also licensed under the MIT license.
    :alt: Documentation Status
 .. |CI Workflow| image:: https://github.com/jdillard/sphinx-sitemap/actions/workflows/continuous-integration.yml/badge.svg
    :target: https://github.com/jdillard/sphinx-sitemap/actions/workflows/continuous-integration.yml
+.. |OpenSSF Best Practices| image:: https://www.bestpractices.dev/projects/17449/badge
+   :target: https://www.bestpractices.dev/projects/17449
