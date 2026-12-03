@@ -3,6 +3,7 @@ import sys
 from xml.etree import ElementTree as etree
 
 import pytest
+import sphinx
 from git import Repo
 
 NS = {
@@ -16,6 +17,14 @@ def remove_stale_sitemap(app):
     sitemap = app.outdir / "sitemap.xml"
     if os.path.exists(sitemap):
         os.remove(sitemap)
+
+
+# On Sphinx < 7.3, sitemap_show_lastmod from conf.py isn't visible during setup(),
+# so the git extension is never loaded and the build fails (see #134).
+requires_lazy_config = pytest.mark.skipif(
+    sphinx.version_info[:2] < (7, 3),
+    reason="sitemap_show_lastmod in conf.py is broken on Sphinx < 7.3",
+)
 
 
 def get_urls(app):
@@ -151,6 +160,7 @@ def git_repo(app):
     repo.index.commit("test: creating git record for files")
 
 
+@requires_lazy_config
 @pytest.mark.sphinx(
     "html",
     testroot="lastmod",
@@ -175,6 +185,7 @@ def hide_lastmod_extension(monkeypatch):
     monkeypatch.setitem(sys.modules, "sphinx_last_updated_by_git", None)
 
 
+@requires_lazy_config
 @pytest.mark.sphinx(
     "html",
     testroot="lastmod",
