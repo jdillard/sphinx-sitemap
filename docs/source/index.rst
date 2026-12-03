@@ -35,7 +35,7 @@ Highlights
 
 .. _sitemaps.org: https://www.sitemaps.org/protocol.html
 .. _sitemap.xml: https://sphinx-sitemap.readthedocs.io/en/latest/sitemap.xml
-.. _Sphinx: http://sphinx-doc.org/
+.. _Sphinx: https://www.sphinx-doc.org/
 
 .. |PyPI version| image:: https://img.shields.io/pypi/v/sphinx-sitemap.svg
    :target: https://pypi.python.org/pypi/sphinx-sitemap

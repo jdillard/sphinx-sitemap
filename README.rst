@@ -30,7 +30,7 @@ also licensed under the MIT license.
 .. _Contributing: https://sphinx-sitemap.readthedocs.io/en/latest/contributing.html
 .. _guzzle_sphinx_theme: https://github.com/guzzle/guzzle_sphinx_theme
 .. _LICENSE: LICENSE
-.. _Sphinx: http://sphinx-doc.org/
+.. _Sphinx: https://www.sphinx-doc.org/
 .. _sitemaps.org: https://www.sitemaps.org/protocol.html
 .. _sphinx-sitemap documentation: https://sphinx-sitemap.readthedocs.io/en/latest/index.html
 
