@@ -56,6 +56,20 @@ Testing changes
 
 Run ``tox`` before committing changes.
 
+New functionality and bug fixes must include tests in the ``tests`` directory.
+
+Submitting changes
+------------------
+
+#. Open an issue to discuss larger changes before starting work.
+
+#. Submit changes as a pull request against the ``master`` branch.
+
+#. Make sure the pre-commit checks (``black``, ``isort``, ``flake8``) and tests
+   pass. CI runs both on every pull request.
+
+#. Add an entry to **CHANGELOG.rst** describing the change.
+
 Current contributors
 --------------------
 

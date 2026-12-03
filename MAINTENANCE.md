@@ -10,14 +10,11 @@ package release.
        git tag -a vX.Y.Z -m "Release vX.Y.Z"
        git push --tags origin master
 
-4. Build the latest distribution locally:
+Pushing the tag triggers the **release** workflow, which:
 
-       python -m build
-
-5. Upload to the test pypi.org repository:
-
-       twine upload --repository testpypi dist/*
-
-6. Upload to the production pypi.org repository:
-
-       twine upload dist/*
+- Checks that the tag matches `__version__`
+- Builds the sdist and wheel
+- Publishes to PyPI using
+  [trusted publishing](https://docs.pypi.org/trusted-publishers/) (no API token)
+- Signs the distributions with Sigstore and attaches them, with their
+  `.sigstore.json` bundles, to a GitHub release
