@@ -6,6 +6,8 @@ on:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+*"
   pull_request:
+permissions:
+  contents: read
 jobs:
   pre-commit:
     runs-on: ubuntu-latest
@@ -69,6 +71,9 @@ jobs:
           fi
   vale:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write  # reviewdog github-pr-check reporter
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
