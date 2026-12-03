@@ -6,7 +6,7 @@ import pytest
 import sphinx
 from git import Repo
 
-NS = {
+NAMESPACES = {
     "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
     "xhtml": "http://www.w3.org/1999/xhtml",
 }
@@ -29,7 +29,7 @@ requires_lazy_config = pytest.mark.skipif(
 
 def get_urls(app):
     doc = etree.parse(app.outdir / "sitemap.xml")
-    return {e.text for e in doc.findall(".//sm:loc", NS)}
+    return {e.text for e in doc.findall(".//sm:loc", NAMESPACES)}
 
 
 @pytest.mark.sphinx(
@@ -48,12 +48,12 @@ def test_explicit_locales(app, status, warning):
     doc = etree.parse(app.outdir / "sitemap.xml")
     url = next(
         u
-        for u in doc.findall("sm:url", NS)
-        if u.find("sm:loc", NS).text == "https://example.org/docs/en/index.html"
+        for u in doc.findall("sm:url", NAMESPACES)
+        if u.find("sm:loc", NAMESPACES).text == "https://example.org/docs/en/index.html"
     )
     links = {
         (link.get("hreflang"), link.get("href"))
-        for link in url.findall("xhtml:link", NS)
+        for link in url.findall("xhtml:link", NAMESPACES)
     }
     assert links == {
         ("es", "https://example.org/docs/es/index.html"),
@@ -76,7 +76,7 @@ def test_locales_none(app, status, warning):
     app.warningiserror = True
     app.build()
     doc = etree.parse(app.outdir / "sitemap.xml")
-    assert doc.findall(".//xhtml:link", NS) == []
+    assert doc.findall(".//xhtml:link", NAMESPACES) == []
 
 
 @pytest.mark.sphinx(
@@ -90,7 +90,9 @@ def test_locales_autodetect(app, status, warning):
     app.warningiserror = True
     app.build()
     doc = etree.parse(app.outdir / "sitemap.xml")
-    hreflangs = {link.get("hreflang") for link in doc.findall(".//xhtml:link", NS)}
+    hreflangs = {
+        link.get("hreflang") for link in doc.findall(".//xhtml:link", NAMESPACES)
+    }
     assert hreflangs == {"es", "pt-BR"}
 
 
@@ -172,8 +174,8 @@ def test_lastmod(app, git_repo, status, warning):
     app.build()
     doc = etree.parse(app.outdir / "sitemap.xml")
     lastmods = {
-        u.find("sm:loc", NS).text: u.find("sm:lastmod", NS)
-        for u in doc.findall("sm:url", NS)
+        u.find("sm:loc", NAMESPACES).text: u.find("sm:lastmod", NAMESPACES)
+        for u in doc.findall("sm:url", NAMESPACES)
     }
     index_lastmod = lastmods["https://example.org/docs/en/index.html"]
     assert index_lastmod is not None
@@ -198,4 +200,4 @@ def test_lastmod_extension_missing(hide_lastmod_extension, app, status, warning)
     assert "sphinx_last_updated_by_git" in warning.getvalue()
     assert app.config.sitemap_show_lastmod is False
     doc = etree.parse(app.outdir / "sitemap.xml")
-    assert doc.findall(".//sm:lastmod", NS) == []
+    assert doc.findall(".//sm:lastmod", NAMESPACES) == []
