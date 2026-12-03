@@ -87,4 +87,4 @@ The people that have improved the code:
 
 .. _GitHub Issues: https://github.com/jdillard/sphinx-sitemap/issues
 .. _sphinx-sitemap repository: https://github.com/jdillard/sphinx-sitemap
-.. _third party extension: http://www.sphinx-doc.org/en/master/ext/thirdparty.html
+.. _third party extension: https://www.sphinx-doc.org/en/master/ext/thirdparty.html
