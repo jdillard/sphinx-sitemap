@@ -3,6 +3,13 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+- |:bug:| FIX: Don't fail the build when :confval:`sitemap_show_lastmod` is set on Sphinx < 7.3;
+  warn to add ``sphinx_last_updated_by_git`` to ``extensions`` instead
+  `#134 <https://github.com/jdillard/sphinx-sitemap/issues/134>`_
+
 2.9.1
 -----
 

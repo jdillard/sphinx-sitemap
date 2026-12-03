@@ -58,6 +58,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
         pass
 
     # install sphinx_last_updated_by_git extension if it exists
+    # (conf.py values are only visible here on Sphinx >= 7.3, see check_lastmod)
     if app.config.sitemap_show_lastmod:
         try:
             app.setup_extension("sphinx_last_updated_by_git")
@@ -69,6 +70,7 @@ def setup(app: Sphinx) -> Dict[str, Any]:
             )
             app.config.sitemap_show_lastmod = False
 
+    app.connect("config-inited", check_lastmod)
     app.connect("builder-inited", record_builder_type)
     app.connect("html-page-context", add_html_link)
     app.connect("build-finished", create_sitemap)
@@ -78,6 +80,31 @@ def setup(app: Sphinx) -> Dict[str, Any]:
         "parallel_write_safe": True,
         "version": __version__,
     }
+
+
+def check_lastmod(app: Sphinx, config) -> None:
+    """
+    Disable lastmod with a warning if sphinx_last_updated_by_git isn't loaded.
+
+    On Sphinx < 7.3, conf.py values aren't applied until after extension setup,
+    so the extension can't be loaded automatically and must be listed in
+    ``extensions``.
+
+    :param app: The Sphinx Application instance
+    :param config: The Sphinx configuration
+    """
+    if (
+        config.sitemap_show_lastmod
+        and "sphinx_last_updated_by_git" not in app.extensions
+    ):
+        logger.warning(
+            "sphinx-sitemap: sitemap_show_lastmod requires the "
+            "sphinx_last_updated_by_git extension. Add it to extensions in conf.py. "
+            "Disabling lastmod.",
+            type="sitemap",
+            subtype="configuration",
+        )
+        config.sitemap_show_lastmod = False
 
 
 def get_locales(app: Sphinx) -> List[str]:

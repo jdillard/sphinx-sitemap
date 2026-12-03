@@ -19,12 +19,9 @@ def remove_stale_sitemap(app):
         os.remove(sitemap)
 
 
-# On Sphinx < 7.3, sitemap_show_lastmod from conf.py isn't visible during setup(),
-# so the git extension is never loaded and the build fails (see #134).
-requires_lazy_config = pytest.mark.skipif(
-    sphinx.version_info[:2] < (7, 3),
-    reason="sitemap_show_lastmod in conf.py is broken on Sphinx < 7.3",
-)
+# On Sphinx < 7.3, conf.py values aren't visible during extension setup(),
+# so sphinx_last_updated_by_git must be listed in extensions explicitly.
+LAZY_CONFIG = sphinx.version_info[:2] >= (7, 3)
 
 
 def get_urls(app):
@@ -162,7 +159,29 @@ def git_repo(app):
     repo.index.commit("test: creating git record for files")
 
 
-@requires_lazy_config
+def get_lastmods(app):
+    doc = etree.parse(app.outdir / "sitemap.xml")
+    return {
+        u.find("sm:loc", NAMESPACES).text: u.find("sm:lastmod", NAMESPACES)
+        for u in doc.findall("sm:url", NAMESPACES)
+    }
+
+
+@pytest.mark.sphinx(
+    "html",
+    testroot="lastmod-explicit",
+    freshenv=True,
+    confoverrides={"html_baseurl": "https://example.org/docs/", "language": "en"},
+)
+def test_lastmod_explicit_extension(app, git_repo, status, warning):
+    """Tests lastmod when sphinx_last_updated_by_git is listed in extensions."""
+    app.warningiserror = True
+    app.build()
+    index_lastmod = get_lastmods(app)["https://example.org/docs/en/index.html"]
+    assert index_lastmod is not None
+    assert index_lastmod.text.endswith("Z")
+
+
 @pytest.mark.sphinx(
     "html",
     testroot="lastmod",
@@ -170,16 +189,19 @@ def git_repo(app):
     confoverrides={"html_baseurl": "https://example.org/docs/", "language": "en"},
 )
 def test_lastmod(app, git_repo, status, warning):
-    """Tests that lastmod dates are added from git history."""
+    """Tests lastmod when only sitemap_show_lastmod is set.
+
+    Sphinx >= 7.3 loads the git extension automatically; older versions warn and
+    disable lastmod instead of failing the build.
+    """
     app.build()
-    doc = etree.parse(app.outdir / "sitemap.xml")
-    lastmods = {
-        u.find("sm:loc", NAMESPACES).text: u.find("sm:lastmod", NAMESPACES)
-        for u in doc.findall("sm:url", NAMESPACES)
-    }
-    index_lastmod = lastmods["https://example.org/docs/en/index.html"]
-    assert index_lastmod is not None
-    assert index_lastmod.text.endswith("Z")
+    index_lastmod = get_lastmods(app)["https://example.org/docs/en/index.html"]
+    if LAZY_CONFIG:
+        assert index_lastmod is not None
+        assert index_lastmod.text.endswith("Z")
+    else:
+        assert index_lastmod is None
+        assert "Add it to extensions in conf.py" in warning.getvalue()
 
 
 @pytest.fixture
@@ -187,7 +209,6 @@ def hide_lastmod_extension(monkeypatch):
     monkeypatch.setitem(sys.modules, "sphinx_last_updated_by_git", None)
 
 
-@requires_lazy_config
 @pytest.mark.sphinx(
     "html",
     testroot="lastmod",
