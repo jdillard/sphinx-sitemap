@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from xml.etree import ElementTree as etree
 
 import pytest
@@ -254,3 +255,28 @@ def test_site_url_without_trailing_slash(app, status, warning):
         for e in doc.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
     }
     assert "https://example.org/docs/en/index.html" in urls
+
+
+@pytest.mark.sphinx(
+    "html",
+    freshenv=True,
+    confoverrides={
+        "html_baseurl": "https://example.org/docs/",
+        "language": "en",
+        "sitemap_locales": ["fr"],
+    },
+)
+def test_escape_page_paths(app):
+    page = Path(app.srcdir) / "nested" / "café #1.rst"
+    page.parent.mkdir()
+    page.write_text(":orphan:\n\nExample\n=======\n", encoding="utf-8")
+    app.build()
+
+    doc = etree.parse(app.outdir / "sitemap.xml")
+    path = "nested/caf%C3%A9%20%231.html"
+    assert f"https://example.org/docs/en/{path}" in {
+        loc.text for loc in doc.findall(".//{*}loc")
+    }
+    assert f"https://example.org/docs/fr/{path}" in {
+        link.get("href") for link in doc.findall(".//{*}link")
+    }

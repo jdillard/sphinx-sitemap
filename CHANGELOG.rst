@@ -3,6 +3,12 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+- Percent-encode page paths in sitemap URLs and alternate language links.
+  See `#18 <https://github.com/jdillard/sphinx-sitemap/issues/18>`_.
+
 2.9.1
 -----
 
