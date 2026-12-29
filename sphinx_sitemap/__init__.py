@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from multiprocessing import Manager
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote
 from xml.etree import ElementTree
 
 from sphinx.application import Sphinx
@@ -239,6 +240,8 @@ def create_sitemap(app: Sphinx, exception):
             lang = app.builder.config.language + "/"
         else:
             lang = ""
+
+        link = quote(link)
 
         # add page url
         ElementTree.SubElement(url, "loc").text = site_url + scheme.format(
