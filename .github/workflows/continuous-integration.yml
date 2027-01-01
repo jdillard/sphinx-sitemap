@@ -82,7 +82,7 @@ jobs:
         run: sudo apt-get install -y docutils
 
       - name: Lint with Vale
-        uses: errata-ai/vale-action@c2c8bad96bb9b546c70d8d2e5ff2f542efe2bb3e # reviewdog
+        uses: errata-ai/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # reviewdog
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
         with:
